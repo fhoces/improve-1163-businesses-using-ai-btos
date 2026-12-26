@@ -1,0 +1,19 @@
+Share of US businesses using AI in any business function, Census BTOS, survey period 2025 biweek 24 (reference 3 to 16 November 2025), vintage 20251215: 17.3 percent, rounds to 17.3 (page: 17.3)
+C1 main: any business function, National, 2025 biweek 24, vintage 20251215	passed	ours 17.3 (rounds to 17.3) against the page's 17.3
+C2a narrower measure, 2024 biweek 1, vintage 20251208	passed	ours 4.6 against the page's 4.6
+C2b narrower measure, 2025 biweek 20, vintage 20251208	passed	ours 10.0 against the page's 10
+C3 cleaned table National 20251208 against the authors' .dta	passed	rows 1276/1276, 11598 numeric cells compared, largest difference 0
+C3 cleaned table Sector 20251208 against the authors' .dta	passed	rows 25520/25520, 224758 numeric cells compared, largest difference 0
+C3 cleaned table National 20251215 against the authors' .dta	passed	rows 1298/1298, 11483 numeric cells compared, largest difference 0
+C3 cleaned table Sector 20251215 against the authors' .dta	passed	rows 25960/25960, 222727 numeric cells compared, largest difference 0
+C3h period labels by position equal the header row, National 20251208	passed	all equal
+C3h period labels by position equal the header row, Sector 20251208	passed	all equal
+C3h period labels by position equal the header row, National 20251215	passed	all equal
+C3h period labels by position equal the header row, Sector 20251215	passed	all equal
+C4 fig1.csv against the authors' file	passed	rows 15/15, largest difference 4.4e-16
+C4 fig2.csv against the authors' file	passed	rows 57/57, largest difference 0
+C4 fig3.csv against the authors' file	passed	rows 15/15, largest difference 3.6e-15
+C5 second look: vintage 20251208, 2025 biweek 24	passed	17.3 against 17.3
+C6 diagnostic (no gate)	info	expected minus current use, national: 3.8 (biweek 24: 21.1 - 17.3), 3.7 (biweek 25: 20.9 - 17.2), against the page's 'about 4 percentage points'
+D1 diagnostic (no gate)	info	other readings of the period: biweek 25 alone 17.2; mean of 24 and 25 17.25
+0 checks failed

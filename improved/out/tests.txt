@@ -1,0 +1,5 @@
+T1 period 2025 biweek 25	failed as it must	gives 17.2
+T2 answer 2 (No)	failed as it must	gives 71.6
+T3 labels shifted by one	failed as it must	header test: 59 differ; C3: rows 1298/1298, 11194 numeric cells compared, largest difference 27; 44 keys not in both; start_date: 44 cells missing o
+T4 planted 18.3 in the raw cell of the main number	failed as it must	3 checks failed
+T5 planted cell in Sector 20251208	failed as it must	1 checks failed

@@ -1,0 +1,83 @@
+FROZEN NOTE, study 1163, "How Many Businesses Are Using AI?" (N. Goldschlag, Economic Innovation Group, web article of 19 December 2025)
+Written: Sat Dec 26 10:36 PST 2026, before any run of our code.
+
+1. Main number and its place
+   17.3 percent: the national AI use rate among businesses under the wider measure
+   (fourth paragraph of the article, the sentence after the one that dates the re-wording of the AI question to early November 2025).
+   In the authors' code it is printed, not saved: 2_btos_ai.do, block "NEW AND OLD QUESTION NATIONAL USE RATES",
+   "use if questionid=="7" using National_20251215_clean.dta" then "list d1 if year==2025 & biweek>=24".
+   Our main number: the "Yes" share (answer 1) of question 7 ("In the last two weeks, did this business use AI in any of its
+   business functions?"), National, survey period 202524, built from the raw Census workbook of vintage 20251215 by our
+   Python translation of 0_config.do and 1_clean_btos.do.
+
+2. Match rule
+   The number has three digits and the 4 percent band (16.61 to 17.99) would also pass a known wrong variant (period 202525),
+   so the result must round to 17.3 at one decimal (round half up on the decimal value).
+
+3. Inputs (all from the authors' public GitHub repository EIG-Research/ai-btos, commit 0bb07e25445d5a274994deee956f384de9e49a95,
+   copy on the project disk as ai-btos-main.zip, sha256 16ea0cbd...; hashes of each file in inputs/SOURCES.tsv)
+   - data/raw/20251208/National.xlsx, data/raw/20251208/Sector.xlsx: Census Bureau BTOS workbooks, downloaded by the authors
+     on 2025-12-09 from https://www.census.gov/hfp/btos/data_downloads (their README.txt).
+   - data/raw/20251215/National.xlsx, data/raw/20251215/Sector.xlsx: same, downloaded 2025-12-18.
+   - Targets for intermediate steps (authors' outputs): data/clean/National_<vtg>_clean.dta, data/clean/Sector_<vtg>_clean.dta
+     (both vintages), results/fig1.csv, fig2.csv, fig3.csv.
+   The raw workbooks are not older than the period used (202524 and 202525 are in vintage 20251215), so nothing is fetched
+   from census.gov.
+
+4. Choices the paper leaves open, with the option chosen
+   a. Period: 202524 (Census collection 17 to 30 November 2025, reference period 3 to 16 November 2025; sheet "Collection and
+      Reference Dates"). Why: the article ties the number to "Early in November 2025", 202524 is the first period with the new
+      wording, and its reference period is the first half of November. The code lists 202524 and 202525 and the page prints one
+      number. Alternatives named: 202525 alone, the mean of 202524 and 202525 (as Figures 1 and 3 do by sector).
+   b. Vintage: 20251215, as in the code. Vintage 20251208 also holds 202524 and is used as a second look (C5).
+   c. Answer categories: answer 1 ("Yes") alone, as the code (d1). No answer is combined, "Do not know" is not redistributed.
+   d. Aggregation: none. The national share is the Census Bureau's own weighted estimate as published; no average over
+      sectors or periods enters the main number.
+   e. Column labels: by position, as btosCollectTimeCols does. The four first columns are ids; the time columns get labels
+      from the rightmost (2023 biweek 19) upward, biweek 26 followed by biweek 1 of the next year. A test compares these
+      labels with the header row of the workbook.
+   f. Stitching of the two AI wordings (btosMakeLong): rows of questions 7 and 24 whose text holds "goods or services" are kept,
+      and an empty cell is filled from the row with "business functions" for the same question and answer (merge 1:1 with
+      update). Rows only in the new wording are added.
+   g. Cell values: "%" removed; "S" (suppressed) flagged in d_s and set to missing; "." and empty set to missing.
+   h. Question ids that are not numbers are dropped (footer rows).
+   i. Precision: both do-files set "set type double"; values are kept as Python floats (double). Comparisons with the
+      authors' files use "less than 0.000005 apart".
+   j. Sectors dropped in the figures: Utilities, Agriculture, and every sector whose name holds "Management" or "Mining"
+      (dropSectors). Sector codes to names as btosRecodeSector.
+   k. Figure 2 lag: Stata weekly date wdate = yw(year, 2*biweek); L24 is the value at wdate minus 24 weeks in the same
+      series, missing if that date is absent.
+   l. Figure 1: vintage 20251208 all periods of question 7 plus vintage 20251215 period 202525; "old" = mean of 2025 biweeks
+      19 and 20, "new" = mean of 2025 biweeks 24 and 25 (missing values left out of the mean, as Stata collapse); sectors with
+      either missing dropped; sorted by new, descending.
+
+5. Checks
+   C1 main: question 7, answer 1, National, 202524, vintage 20251215, rounds to 17.3.
+   C2 narrower measure (old wording, vintage 20251208, as 2_btos_ai.do lines 76 to 78): 2024 biweek 1 rounds to 4.6 ("4.6 percent
+      at the beginning of 2024") and 2025 biweek 20 rounds to 10 ("10 percent in September 2025"; printed with no decimal).
+   C3 our cleaned National and Sector tables, both vintages, against the authors' .dta: same rows, same keys, every d and d_s
+      column less than 0.000005 apart (missing equals missing).
+   C4 our fig1, fig2, fig3 against the authors' csv files, every cell.
+   C5 second look: vintage 20251208, 202524, question 7 answer 1 equals the C1 value.
+   C6 diagnostic only, no gate: national expected use in six months (question 24, answer 1) minus current use, 202524, against
+      "an expected increase nationally of about 4 percentage points" (no line of the authors' code makes this number).
+
+6. Tests that must fail
+   T1 period 202525 instead of 202524 must fail the rounding rule of C1.
+   T2 answer 2 ("No") instead of answer 1 must fail C1.
+   T3 column labels shifted by one position must fail the header test and C3.
+   T4 one planted change in one raw cell on the chain (a copy of the inputs) must fail C1 or C3.
+
+7. What I had seen of the result before this note
+   From the census project's scoring notes: the raw 20251215 workbook shows 17.3 at 202524 and 17.2 at 202525 for question 7 answer 1;
+   the shipped cleaned file holds 17.3 and 17.2; old wording 4.6 at 2024 biweek 1 and 10.0 at 2025 biweek 20; expected use
+   21.1 (202524) and 20.9 (202525). I have read the first four lines of each figure csv and the first rows (question 3) of the
+   raw workbooks. Choice 4a was therefore made knowing that 202524 gives 17.3 and 202525 gives 17.2; its reason is the
+   page's "Early in November 2025" and the reference dates, stated above.
+
+8. Level
+   If C1 passes: level 7 by the project lead's answer to question 11 of 23 December 2026 (published shares of a statistical agency
+   count as raw data). Marks: the step from the agency table to the main number is a lookup with no arithmetic; the
+   translated chain is the authors' full cleaning chain, checked against their cleaned files (C3) and figure files (C4).
+
+Note of the public copy (26 December 2026): two sentences quoted from the article in section 1 are replaced here by a description.

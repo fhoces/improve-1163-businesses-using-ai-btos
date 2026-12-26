@@ -1,0 +1,12 @@
+choice	option_taken	alternatives	place_in_the_paper_or_code	effect_on_main_number
+survey period	2025 biweek 24 (reference period 3 to 16 November 2025)	2025 biweek 25 (17.2); mean of biweeks 24 and 25 (17.25)	article, fourth paragraph ("Early in November 2025"); 2_btos_ai.do lists both periods	decides the match: 17.3 against 17.2
+question	question 7, new wording "in any of its business functions"	old wording "in producing goods or services" (absent after 2025 biweek 23)	article, fourth paragraph; 0_config.do global ailast2wk	the old wording has no value in November 2025
+answer	answer 1 "Yes" alone	combining or redistributing "Do not know"	2_btos_ai.do uses d1	none beyond the definition
+aggregation	none: the Census Bureau's national estimate as published	average of sectors	2_btos_ai.do reads the National file	none
+vintage	20251215	20251208 (same value, check C5)	2_btos_ai.do, local vtg2	none
+period labels	by position, rightmost column is 2023 biweek 19 (btosCollectTimeCols)	labels from the header row	0_config.do; check C3h shows both agree	none
+stitching of the two wordings	old wording kept where present, empty cells filled from the new wording	-	0_config.do, btosMakeLong (merge 1:1, update)	none for the main number (vintage 20251215 holds only the new wording)
+suppressed and empty cells	"S" flagged and set to missing; "." and empty set to missing	-	0_config.do, btosMakeLong and btosCollectTimeCols	none
+precision	double (Python float)	single precision	both do-files set type double	none
+sectors dropped in figures	Utilities, Agriculture, names holding Management or Mining	-	0_config.do, dropSectors	figures only
+rounding rule	round half up to one decimal	-	project match rule for numbers with few digits	17.25 would round to 17.3 under this rule
