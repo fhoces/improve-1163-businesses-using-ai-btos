@@ -5,8 +5,8 @@
 | Study | How Many Businesses Are Using AI? |
 | Authors | Nathan Goldschlag (Economic Innovation Group), 2025 |
 | Version used | Web article of 19 December 2025, https://agglomerations.substack.com/p/how-many-businesses-are-using-ai, with the author's repository https://github.com/EIG-Research/ai-btos at commit 0bb07e25 (18 December 2025) |
-| Census score before | 4 of 7: licensed software: needs Stata; code and data are public |
-| Census score after | 7 of 7: a translation to Python of the author's programs, run on the Census Bureau's published workbooks, gives 17.3 percent; mark "the main number is one published Census estimate, read through the author's full cleaning chain" |
+| Census score before | 3 of 6: licensed software: needs Stata; code and data are public |
+| Census score after | 6 of 6: a translation to Python of the author's programs, run on the Census Bureau's published workbooks, gives 17.3 percent; mark "the main number is one published Census estimate, read through the author's full cleaning chain" |
 | Date | 26 December 2026 |
 | Done by | Claude Opus 5.5 (search, code, checks, report, and a second check by a separate agent), under the census project's improvement protocol |
 | Cost | 4.09 dollars at API list prices: 2.08 for the searches, the code and its checks and 2.01 for the second check and this repository |
